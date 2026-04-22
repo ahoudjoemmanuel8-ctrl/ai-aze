@@ -1,0 +1,269 @@
+!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHOUDJO DIGITAL | Le Hub de l'Innovation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-color: #030508;
+            --card-bg: rgba(15, 20, 30, 0.8);
+            --accent-gold: #ffcc00;
+            --accent-blue: #00e5ff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            background-image: 
+                radial-gradient(circle at 5% 5%, rgba(255, 204, 0, 0.05) 0%, transparent 35%),
+                radial-gradient(circle at 95% 95%, rgba(0, 229, 255, 0.05) 0%, transparent 35%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            border-color: var(--accent-gold);
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px -15px rgba(255, 204, 0, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .category-pill {
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .category-pill.active {
+            background: linear-gradient(90deg, var(--accent-gold), #e6b800);
+            color: #000;
+            font-weight: bold;
+            border-color: transparent;
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.1);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb {
+            background: #1a202c;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-gold); }
+
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -150%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.03), transparent);
+            animation: shimmer 4s infinite;
+        }
+        @keyframes shimmer {
+            100% { left: 150%; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header AHOUDJO DIGITAL -->
+    <header class="max-w-7xl mx-auto text-center mb-16 mt-8">
+        <h1 class="orbitron text-5xl md:text-7xl font-bold mb-4 tracking-tight">
+            <span class="gradient-text">AHOUDJO</span> DIGITAL
+        </h1>
+        <div class="h-1 w-24 bg-gradient-to-r from-[#ffcc00] to-[#00e5ff] mx-auto mb-6 rounded-full"></div>
+        <p class="text-gray-400 max-w-2xl mx-auto text-lg font-light italic">
+            L'écosystème de référence pour explorer les frontières de l'IA et de la connectivité sociale.
+        </p>
+    </header>
+
+    <!-- Controls -->
+    <div class="max-w-7xl mx-auto mb-12 space-y-8">
+        <!-- Search -->
+        <div class="relative max-w-2xl mx-auto">
+            <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-gray-500"></i>
+            <input type="text" id="searchInput" placeholder="Rechercher une plateforme ou un créateur..." 
+                   class="search-bar w-full py-5 pl-14 pr-6 rounded-3xl text-white text-lg">
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap justify-center gap-4" id="filters">
+            <span class="category-pill active px-8 py-3 rounded-2xl text-sm uppercase tracking-widest" data-filter="all">Tout l'univers</span>
+            <span class="category-pill px-8 py-3 rounded-2xl text-sm uppercase tracking-widest" data-filter="social">Social</span>
+            <span class="category-pill px-8 py-3 rounded-2xl text-sm uppercase tracking-widest" data-filter="ai">IA Intelligence</span>
+            <span class="category-pill px-8 py-3 rounded-2xl text-sm uppercase tracking-widest" data-filter="creative">IA Créative</span>
+        </div>
+    </div>
+
+    <!-- Grid Layout -->
+    <div id="cardsGrid" class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <!-- Cards injected via JS -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto mt-24 pb-12 pt-8 border-t border-white/5 text-center">
+        <p id="statsDisplay" class="text-gray-400 font-medium"></p>
+        <div class="flex justify-center gap-6 mt-6">
+            <i class="fa-brands fa-instagram text-gray-600 hover:text-white cursor-pointer transition-colors"></i>
+            <i class="fa-brands fa-linkedin-in text-gray-600 hover:text-white cursor-pointer transition-colors"></i>
+            <i class="fa-brands fa-x-twitter text-gray-600 hover:text-white cursor-pointer transition-colors"></i>
+        </div>
+        <p class="mt-8 text-gray-600 text-xs tracking-widest uppercase">&copy; 2024 AHOUDJO DIGITAL - TOUS DROITS RÉSERVÉS</p>
+    </footer>
+
+    <script>
+        const platforms = [
+            // --- RÉSEAUX SOCIAUX ---
+            { name: "Facebook", creator: "Mark Zuckerberg (Meta)", url: "https://facebook.com", cat: "social", icon: "fa-facebook" },
+            { name: "Instagram", creator: "Kevin Systrom / Mike Krieger (Meta)", url: "https://instagram.com", cat: "social", icon: "fa-instagram" },
+            { name: "X (Twitter)", creator: "Jack Dorsey (Prop: Elon Musk)", url: "https://x.com", cat: "social", icon: "fa-x-twitter" },
+            { name: "WhatsApp", creator: "Jan Koum / Brian Acton (Meta)", url: "https://whatsapp.com", cat: "social", icon: "fa-whatsapp" },
+            { name: "LinkedIn", creator: "Reid Hoffman (Microsoft)", url: "https://linkedin.com", cat: "social", icon: "fa-linkedin" },
+            { name: "TikTok", creator: "Zhang Yiming (ByteDance)", url: "https://tiktok.com", cat: "social", icon: "fa-tiktok" },
+            { name: "Snapchat", creator: "Evan Spiegel / Bobby Murphy", url: "https://snapchat.com", cat: "social", icon: "fa-snapchat" },
+            { name: "Pinterest", creator: "Ben Silbermann", url: "https://pinterest.com", cat: "social", icon: "fa-pinterest" },
+            { name: "Reddit", creator: "Steve Huffman / Alexis Ohanian", url: "https://reddit.com", cat: "social", icon: "fa-reddit" },
+            { name: "YouTube", creator: "Chad Hurley / Steve Chen (Google)", url: "https://youtube.com", cat: "social", icon: "fa-youtube" },
+            { name: "Discord", creator: "Jason Citron / Stan Vishnevskiy", url: "https://discord.com", cat: "social", icon: "fa-discord" },
+            { name: "Twitch", creator: "Justin Kan / Emmett Shear (Amazon)", url: "https://twitch.tv", cat: "social", icon: "fa-twitch" },
+            { name: "Telegram", creator: "Pavel Durov / Nikolai Durov", url: "https://telegram.org", cat: "social", icon: "fa-telegram" },
+            { name: "Mastodon", creator: "Eugen Rochko", url: "https://joinmastodon.org", cat: "social", icon: "fa-mastodon" },
+            { name: "Threads", creator: "Mark Zuckerberg (Meta)", url: "https://threads.net", cat: "social", icon: "fa-at" },
+            { name: "BeReal", creator: "Alexis Barreyat", url: "https://bereal.com", cat: "social", icon: "fa-camera-retro" },
+            { name: "Quora", creator: "Adam D'Angelo", url: "https://quora.com", cat: "social", icon: "fa-quora" },
+            { name: "Tumblr", creator: "David Karp", url: "https://tumblr.com", cat: "social", icon: "fa-tumblr" },
+            { name: "Vimeo", creator: "Jake Lodwick / Zach Klein", url: "https://vimeo.com", cat: "social", icon: "fa-vimeo" },
+            { name: "Medium", creator: "Evan Williams", url: "https://medium.com", cat: "social", icon: "fa-medium" },
+            { name: "Clubhouse", creator: "Paul Davison / Rohan Seth", url: "https://clubhouse.com", cat: "social", icon: "fa-microphone" },
+            { name: "Nextdoor", creator: "Nirav Tolia", url: "https://nextdoor.com", cat: "social", icon: "fa-house" },
+            { name: "WeChat", creator: "Allen Zhang (Tencent)", url: "https://wechat.com", cat: "social", icon: "fa-weixin" },
+            { name: "Line", creator: "Naver Corporation", url: "https://line.me", cat: "social", icon: "fa-comment" },
+            { name: "VKontakte", creator: "Pavel Durov", url: "https://vk.com", cat: "social", icon: "fa-vk" },
+
+            // --- IA ---
+            { name: "ChatGPT", creator: "Sam Altman (OpenAI)", url: "https://chatgpt.com", cat: "ai", icon: "fa-robot" },
+            { name: "Claude", creator: "Dario Amodei (Anthropic)", url: "https://claude.ai", cat: "ai", icon: "fa-brain" },
+            { name: "Gemini", creator: "Demis Hassabis (Google DeepMind)", url: "https://gemini.google.com", cat: "ai", icon: "fa-sparkles" },
+            { name: "Perplexity", creator: "Aravind Srinivas", url: "https://perplexity.ai", cat: "ai", icon: "fa-magnifying-glass" },
+            { name: "Midjourney", creator: "David Holz", url: "https://midjourney.com", cat: "creative", icon: "fa-palette" },
+            { name: "DALL-E", creator: "OpenAI", url: "https://labs.openai.com", cat: "creative", icon: "fa-image" },
+            { name: "Stable Diffusion", creator: "Emad Mostaque (Stability AI)", url: "https://stability.ai", cat: "creative", icon: "fa-wind" },
+            { name: "Llama", creator: "Yann LeCun (Meta AI)", url: "https://llama.meta.com", cat: "ai", icon: "fa-gears" },
+            { name: "Mistral AI", creator: "Arthur Mensch", url: "https://mistral.ai", cat: "ai", icon: "fa-bolt" },
+            { name: "Copilot", creator: "Microsoft / GitHub", url: "https://copilot.microsoft.com", cat: "ai", icon: "fa-code" },
+            { name: "Suno AI", creator: "Mikey Shulman", url: "https://suno.ai", cat: "creative", icon: "fa-music" },
+            { name: "Runway", creator: "Cristóbal Valenzuela", url: "https://runwayml.com", cat: "creative", icon: "fa-video" },
+            { name: "Pika Labs", creator: "Demi Guo / Chenlin Meng", url: "https://pika.art", cat: "creative", icon: "fa-film" },
+            { name: "Hugging Face", creator: "Clément Delangue", url: "https://huggingface.co", cat: "ai", icon: "fa-face-smiling-hands" },
+            { name: "Jasper", creator: "Dave Rogenmoser", url: "https://jasper.ai", cat: "ai", icon: "fa-pen-nib" },
+            { name: "Grok", creator: "Elon Musk (xAI)", url: "https://x.ai", cat: "ai", icon: "fa-glasses" },
+            { name: "ElevenLabs", creator: "Mati Staniszewski", url: "https://elevenlabs.io", cat: "creative", icon: "fa-waveform-lines" },
+            { name: "Character.ai", creator: "Noam Shazeer", url: "https://character.ai", cat: "ai", icon: "fa-user-astronaut" },
+            { name: "Leonardo.ai", creator: "JJ Fiasson", url: "https://leonardo.ai", cat: "creative", icon: "fa-wand-magic-sparkles" },
+            { name: "DeepL", creator: "Jaroslaw Kutylowski", url: "https://deepl.com", cat: "ai", icon: "fa-language" },
+            { name: "Notion AI", creator: "Ivan Zhao", url: "https://notion.so", cat: "ai", icon: "fa-note-sticky" },
+            { name: "Gamma", creator: "Jonah Chen", url: "https://gamma.app", cat: "creative", icon: "fa-layer-group" },
+            { name: "HeyGen", creator: "Joshua Xu", url: "https://heygen.com", cat: "creative", icon: "fa-user-tie" },
+            { name: "Phind", creator: "Michael J. Mignano", url: "https://phind.com", cat: "ai", icon: "fa-terminal" },
+            { name: "Groq", creator: "Jonathan Ross", url: "https://groq.com", cat: "ai", icon: "fa-microchip" },
+            { name: "Cohere", creator: "Aidan Gomez", url: "https://cohere.com", cat: "ai", icon: "fa-network-wired" }
+        ];
+
+        const grid = document.getElementById('cardsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.category-pill');
+        const statsDisplay = document.getElementById('statsDisplay');
+
+        function renderCards(filter = 'all', query = '') {
+            grid.innerHTML = '';
+            
+            const filtered = platforms.filter(item => {
+                const matchesFilter = filter === 'all' || item.cat === filter;
+                const matchesSearch = item.name.toLowerCase().includes(query.toLowerCase()) || 
+                                     item.creator.toLowerCase().includes(query.toLowerCase());
+                return matchesFilter && matchesSearch;
+            });
+
+            filtered.forEach((p, index) => {
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-3xl p-8 flex flex-col items-center text-center shimmer';
+                card.style.animationDelay = `${index * 0.05}s`;
+
+                const iconColor = p.cat === 'social' ? 'text-blue-400' : (p.cat === 'ai' ? 'text-yellow-400' : 'text-cyan-400');
+
+                card.innerHTML = `
+                    <div class="w-20 h-20 rounded-2xl bg-white/5 flex items-center justify-center mb-6 border border-white/10 shadow-inner">
+                        <i class="fa-solid ${p.icon} text-3xl ${iconColor}"></i>
+                    </div>
+                    <h3 class="orbitron text-xl font-bold mb-1 text-white">${p.name}</h3>
+                    <p class="text-[10px] text-gray-500 mb-6 uppercase tracking-[0.2em] font-bold">${p.cat.replace('creative', 'IA Créative').replace('ai', 'Intelligence').replace('social', 'Réseau Social')}</p>
+                    
+                    <div class="mb-8 w-full">
+                        <div class="text-[10px] text-gray-600 uppercase tracking-widest mb-1">Architecte</div>
+                        <p class="text-gray-300 font-medium text-sm">${p.creator}</p>
+                    </div>
+                    
+                    <a href="${p.url}" target="_blank" 
+                       class="mt-auto group flex items-center justify-center gap-3 w-full py-3 px-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#ffcc00] transition-all duration-300 text-xs font-bold uppercase tracking-widest">
+                       Accéder <i class="fa-solid fa-chevron-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                `;
+                grid.appendChild(card);
+            });
+
+            statsDisplay.innerHTML = `<span class="text-white">${filtered.length}</span> Entités Détectées dans le Nexus`;
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const activeFilter = document.querySelector('.category-pill.active').dataset.filter;
+            renderCards(activeFilter, e.target.value);
+        });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderCards(btn.dataset.filter, searchInput.value);
+            });
+        });
+
+        window.onload = () => renderCards();
+    </script>
+</body>
+</html>
